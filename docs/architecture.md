@@ -29,7 +29,7 @@ Ce qu'il faut retenir :
 - **Le point d'entrée natif** est `app/Providers/NativeAppServiceProvider.php` : sa méthode `boot()` ouvre la fenêtre principale, déclare menus et raccourcis.
 - **PHP est embarqué** : l'utilisateur n'a rien à installer.
 
-Commandes utiles (à confirmer dans la doc v2 lors de L0-01) :
+Commandes utiles (vérifiées en L0-01 avec `nativephp/desktop` 2.5 ; pièges dans [dev-setup.md](dev-setup.md)) :
 
 | Commande | Rôle |
 |---|---|
@@ -118,7 +118,7 @@ tests/
 
 ## 5. Front
 
-- **Livewire 3** (ou 4 si stable et compatible au moment de L0-01) + **Alpine.js** + **Tailwind CSS**.
+- **Livewire 4** ([D-12](decisions.md)) + **Alpine.js** + **Tailwind CSS**.
 - **TipTap** encapsulé dans un composant Alpine `x-rich-text`, synchronisé avec Livewire par `wire:model` (avec debounce). Format stocké : voir [décision D-06](decisions.md).
 - **SortableJS** pour le glisser-déposer (tableau de liège, chapitrage). Le nouvel ordre est envoyé à une Action en une seule requête.
 - Tous les assets sont compilés par Vite et **embarqués** : aucun CDN (l'app est hors ligne).

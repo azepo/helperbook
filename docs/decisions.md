@@ -18,6 +18,16 @@ Format court inspiré des ADR (*Architecture Decision Records*) : on note **ce q
 ### D-05 · Abstraction des appels natifs (`app/Native/`)
 - **Pourquoi** : rendre testable sans Electron ; Dusk ne pilote pas la fenêtre native.
 
+### D-11 · Environnement de développement sous WSL (conclu par le spike L0-01, 23/11/2026)
+- **Décidé** : on développe dans WSL avec WSLg (`composer native:dev`). L'**installateur** Windows se construit par une CI GitHub Actions sur runner Windows (option c), avec Wine dans WSL comme solution de repli locale.
+- **Constaté** : depuis WSL, `native:build win` produit une application Windows qui fonctionne (`win-unpacked/laravel.exe`, testée sous Windows). Seule l'étape installateur NSIS demande Wine.
+- **Écarté** : (b) tout sous Windows natif, parce que c'est inutile tant que WSL suffit.
+- Détails : [compte rendu L0-01](comptes-rendus/L0-01.md), [dev-setup.md](dev-setup.md).
+
+### D-12 · Versions (fixées en L0-01, 23/11/2026)
+- **Laravel 13** (13.43), **nativephp/desktop 2.5** (Electron 45, PHP embarqué 8.5), **Livewire 4** (4.4.x, compatible Laravel 13, installé en L0-02).
+- PHP 8.5 en dev : la version du PHP embarqué suit celle du PHP de WSL.
+
 ### D-07 · Recherche globale déplacée en fin de lot 1
 - **Pourquoi** : le plan d'origine la plaçait au lot 0 alors qu'il n'y a encore rien à chercher, et la répétait au sprint 8. Elle est faite une fois en L1.7, quand toutes les entités existent. Les observers d'indexation sont posés dès chaque module.
 
@@ -46,10 +56,3 @@ Chaque décision a une **proposition par défaut** : sans réponse, on applique 
 ### D-10 · Langue de l'interface — *proposé : français seul, mais textes dans `lang/fr/`*
 - Le bilinguisme reste possible sans refonte.
 
-### D-11 · Environnement de développement sous WSL — *à valider par le spike L0-01*
-- Le dépôt est dans WSL (Ubuntu). Lancer Electron depuis WSL demande WSLg ; construire un `.exe` Windows depuis Linux peut demander Wine.
-- **Options** : (a) développer dans WSL avec WSLg et construire l'installateur sous Windows ; (b) tout faire sous Windows natif (PHP + Node Windows) ; (c) construire via une CI GitHub Actions sur runner Windows.
-- **Proposé** : (a) pour le quotidien, (c) pour les builds.
-
-### D-12 · Versions de Laravel / Livewire — *à fixer en L0-01*
-- Prendre la dernière version stable de Laravel **supportée par NativePHP Desktop v2** à la date du démarrage, et Livewire 3 ou 4 selon la compatibilité.

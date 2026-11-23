@@ -9,7 +9,7 @@
 ---
 
 ### L0-01 · Spike : NativePHP tourne dans l'environnement de dev  `M`
-- [ ] **But** : savoir en une journée si la chaîne d'outils fonctionne, avant d'investir.
+- [x] **But** : savoir en une journée si la chaîne d'outils fonctionne, avant d'investir. → ✅ [compte rendu](../comptes-rendus/L0-01.md)
 - **Tâches** :
   - Créer le projet Laravel (version : voir [D-12](../decisions.md)).
   - `composer require nativephp/desktop` puis `php artisan native:install`.
