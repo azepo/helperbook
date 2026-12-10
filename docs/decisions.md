@@ -28,6 +28,17 @@ Format court inspiré des ADR (*Architecture Decision Records*) : on note **ce q
 - **Laravel 13** (13.43), **nativephp/desktop 2.5** (Electron 45, PHP embarqué 8.5), **Livewire 4** (4.4.x, compatible Laravel 13, installé en L0-02).
 - PHP 8.5 en dev : la version du PHP embarqué suit celle du PHP de WSL.
 
+### D-13 · Givre, un langage propre à HelperBook (10/12/2026)
+- **Décidé** : les écrans et les données de HelperBook sont décrits dans un langage dédié, **Givre** (fichiers `.givre`), compilé vers du PHP Laravel. Le compilateur est écrit en PHP, dans `src/Givre/`, sans dépendance à Laravel.
+- **Pourquoi** : envie de créer un langage ; HelperBook lui donne un but. Règle : une construction n'entre dans le langage que si HelperBook l'utilise.
+- **Écarté** : un langage interprété avec son propre moteur d'exécution (on perdrait NativePHP et tout l'écosystème Laravel).
+- Détails : [conception du langage](langage/conception.md), [lot G](lots/lot-g-langage.md).
+
+### D-14 · Itération 2 : trois blocs début, milieu, fin (10/12/2026)
+- **Décidé** : l'itération 1 est un résumé de quelques lignes ; l'itération 2 le développe en **trois blocs** de quelques lignes : début, milieu, fin. On affine ensuite, itération après itération.
+- **Remplace** : pour l'étape 2, les cinq phrases (situation, trois désastres, fin) du [lot 1.1](lots/lot-1-1-flocon.md). Les tickets L1.1-05 à L1.1-08 sont à revoir en conséquence (le synopsis d'une page développerait 3 blocs et non 5).
+- Fiches personnage et lieu décrites dès la v0 de Givre.
+
 ### D-07 · Recherche globale déplacée en fin de lot 1
 - **Pourquoi** : le plan d'origine la plaçait au lot 0 alors qu'il n'y a encore rien à chercher, et la répétait au sprint 8. Elle est faite une fois en L1.7, quand toutes les entités existent. Les observers d'indexation sont posés dès chaque module.
 
