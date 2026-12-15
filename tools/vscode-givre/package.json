@@ -1,0 +1,37 @@
+{
+    "name": "givre",
+    "displayName": "Givre",
+    "description": "Coloration syntaxique du langage Givre (HelperBook).",
+    "version": "0.1.0",
+    "publisher": "helperbook",
+    "private": true,
+    "license": "UNLICENSED",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "givre",
+                "aliases": [
+                    "Givre",
+                    "givre"
+                ],
+                "extensions": [
+                    ".givre"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "givre",
+                "scopeName": "source.givre",
+                "path": "./syntaxes/givre.tmLanguage.json"
+            }
+        ]
+    }
+}

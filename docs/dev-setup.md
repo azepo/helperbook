@@ -49,6 +49,19 @@ Arrêt : `Ctrl+C`. Si des processus restent (fenêtre fantôme, port 4000 ou 810
 pkill -9 -f 'resources/electron/node_modules'; pkill -9 -f 'build/php/php'; rm -f public/hot
 ```
 
+## Langage Givre
+
+```bash
+php artisan givre:check            # vérifie givre/helperbook.givre
+php artisan givre:check --arbre    # affiche aussi l'arbre, réécrit en Givre
+```
+
+Coloration des fichiers `.givre` dans VS Code : extension locale dans `tools/vscode-givre/`, à installer une fois par poste (voir [son README](../tools/vscode-givre/README.md)). Avec VS Code Windows, depuis PowerShell à la racine du dépôt :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\vscode-givre\install.ps1
+```
+
 ## Pièges rencontrés
 
 1. **PHP système sans SQLite.** `php8.5-sqlite3` n'est pas installé par défaut. L'app native démarre quand même (le PHP embarqué a SQLite), mais `native:migrate` échoue et `native:dev` écrit ~12 erreurs `could not find driver` par seconde dans le journal. → `sudo apt install php8.5-sqlite3`.

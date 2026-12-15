@@ -1,0 +1,110 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Givre",
+    "scopeName": "source.givre",
+    "fileTypes": ["givre"],
+    "patterns": [
+        { "include": "#comment" },
+        { "include": "#declaration" },
+        { "include": "#develops" },
+        { "include": "#field" },
+        { "include": "#keyword" },
+        { "include": "#field-type" },
+        { "include": "#arguments" },
+        { "include": "#string" },
+        { "include": "#number" },
+        { "include": "#punctuation" }
+    ],
+    "repository": {
+        "comment": {
+            "name": "comment.line.double-slash.givre",
+            "begin": "//",
+            "beginCaptures": { "0": { "name": "punctuation.definition.comment.givre" } },
+            "end": "$"
+        },
+        "declaration": {
+            "comment": "iteration Summary / sheet Character",
+            "match": "\\b(iteration|sheet)\\b(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+            "captures": {
+                "1": { "name": "keyword.declaration.givre" },
+                "2": { "name": "entity.name.type.givre" }
+            }
+        },
+        "develops": {
+            "comment": "develops Summary",
+            "match": "\\b(develops)\\b(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+            "captures": {
+                "1": { "name": "keyword.other.develops.givre" },
+                "2": { "name": "entity.name.type.givre" }
+            }
+        },
+        "field": {
+            "comment": "field name",
+            "match": "\\b(field)\\b(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+            "captures": {
+                "1": { "name": "keyword.other.field.givre" },
+                "2": { "name": "variable.other.property.givre" }
+            }
+        },
+        "keyword": {
+            "patterns": [
+                { "name": "keyword.other.instruction.givre", "match": "\\binstruction\\b" },
+                { "name": "storage.modifier.required.givre", "match": "\\brequired\\b" }
+            ]
+        },
+        "field-type": {
+            "comment": "Le type après les deux-points d'un champ. Les types connus (Checker::TYPES) sont distingués des autres.",
+            "match": "(:)\\s*(?:\\b(line|text|number|choice)\\b|([A-Za-z_][A-Za-z0-9_]*))",
+            "captures": {
+                "1": { "name": "punctuation.separator.type.givre" },
+                "2": { "name": "support.type.givre" },
+                "3": { "name": "entity.name.type.unknown.givre" }
+            }
+        },
+        "arguments": {
+            "comment": "text(lines: 3..6), choice(main \"Principal\", minor)",
+            "begin": "\\(",
+            "beginCaptures": { "0": { "name": "punctuation.section.parens.begin.givre" } },
+            "end": "\\)",
+            "endCaptures": { "0": { "name": "punctuation.section.parens.end.givre" } },
+            "patterns": [
+                { "include": "#comment" },
+                {
+                    "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(:)",
+                    "captures": {
+                        "1": { "name": "variable.parameter.givre" },
+                        "2": { "name": "punctuation.separator.key-value.givre" }
+                    }
+                },
+                { "include": "#string" },
+                { "include": "#number" },
+                { "name": "keyword.operator.range.givre", "match": "\\.\\." },
+                { "name": "punctuation.separator.comma.givre", "match": "," },
+                { "name": "variable.other.enummember.givre", "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b" }
+            ]
+        },
+        "string": {
+            "comment": "Une chaîne tient sur une ligne ; échappements \\\" \\\\ \\n.",
+            "name": "string.quoted.double.givre",
+            "begin": "\"",
+            "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.givre" } },
+            "end": "(\")|$",
+            "endCaptures": { "1": { "name": "punctuation.definition.string.end.givre" } },
+            "patterns": [
+                { "name": "constant.character.escape.givre", "match": "\\\\[\"\\\\n]" },
+                { "name": "invalid.illegal.escape.givre", "match": "\\\\." }
+            ]
+        },
+        "number": {
+            "name": "constant.numeric.integer.givre",
+            "match": "\\b[0-9]+\\b"
+        },
+        "punctuation": {
+            "patterns": [
+                { "name": "punctuation.section.block.begin.givre", "match": "\\{" },
+                { "name": "punctuation.section.block.end.givre", "match": "\\}" },
+                { "name": "punctuation.separator.comma.givre", "match": "," }
+            ]
+        }
+    }
+}

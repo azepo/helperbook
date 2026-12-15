@@ -20,6 +20,7 @@ final class Checker
     /**
      * Types de champs connus et, pour chacun, ses arguments nommés et les genres de valeur acceptés.
      * `choice` est à part : ses arguments sont des options sans nom.
+     * Un type ajouté ici doit l'être aussi dans tools/vscode-givre/syntaxes/givre.tmLanguage.json (motif `field-type`).
      */
     public const TYPES = [
         'line' => ['max' => [IntegerValue::class]],

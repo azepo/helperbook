@@ -13,9 +13,10 @@
 - **Dépend de** : —
 
 ### G-02 · Coloration syntaxique dans VS Code  `S`
-- [ ] **But** : lire et écrire du Givre confortablement.
+- [x] **But** : lire et écrire du Givre confortablement.
 - **Tâches** : grammaire TextMate (mots-clés, chaînes, commentaires, nombres, types connus) ; extension locale dans `tools/vscode-givre/` ; association de l'extension `.givre`.
 - **Accepté si** : `helperbook.givre` s'affiche coloré dans VS Code.
+- **Fait** : grammaire vérifiée avec `vscode-textmate` (le moteur de VS Code) sur `helperbook.givre` et sur les cas limites (échappements, chaîne non fermée, type inconnu, nom commençant par un mot-clé). Installation : [README de l'extension](../../tools/vscode-givre/README.md).
 - **Dépend de** : G-01
 
 ### G-03 · Générateur : données des itérations et des fiches  `M`
