@@ -54,7 +54,7 @@ final class Parser
         return new Program($declarations);
     }
 
-    /** declaration = iteration | fiche ; */
+    /** declaration = iteration | sheet ; */
     private function declaration(): Declaration
     {
         $token = $this->peek();
@@ -63,15 +63,15 @@ final class Parser
             TokenType::Iteration => $this->declarationOf(DeclarationKind::Iteration),
             TokenType::Sheet => $this->declarationOf(DeclarationKind::Sheet),
             default => throw $this->error(
-                sprintf('Une déclaration commence par « iteration » ou « fiche », pas par %s.', $token->describe()),
+                sprintf('Une déclaration commence par « iteration » ou « sheet », pas par %s.', $token->describe()),
                 $token,
             ),
         };
     }
 
     /**
-     * iteration = "iteration" NOM [ CHAINE ] [ "developpe" NOM ] bloc ;
-     * fiche     = "fiche" NOM [ CHAINE ] bloc ;
+     * iteration = "iteration" NOM [ CHAINE ] [ "develops" NOM ] bloc ;
+     * sheet     = "sheet" NOM [ CHAINE ] bloc ;
      * bloc      = "{" { membre } "}" ;
      */
     private function declarationOf(DeclarationKind $kind): Declaration
@@ -86,7 +86,7 @@ final class Parser
 
             if ($kind === DeclarationKind::Sheet) {
                 throw $this->error(
-                    'Une fiche ne peut pas utiliser « developpe » : seule une itération en développe une autre.',
+                    'Une fiche ne peut pas utiliser « develops » : seule une itération en développe une autre.',
                     $developsKeyword,
                 );
             }
@@ -111,7 +111,7 @@ final class Parser
                     $openingBrace->span->line,
                 ), $token),
                 default => throw $this->error(
-                    sprintf('Dans un bloc, on attend « champ » ou « consigne », pas %s.', $token->describe()),
+                    sprintf('Dans un bloc, on attend « field » ou « instruction », pas %s.', $token->describe()),
                     $token,
                 ),
             };
@@ -122,7 +122,7 @@ final class Parser
         return new Declaration($kind, $name, $label, $develops, $instructions, $fields, $keyword->span);
     }
 
-    /** consigne = "consigne" CHAINE ; */
+    /** instruction = "instruction" CHAINE ; */
     private function instruction(): Instruction
     {
         $keyword = $this->advance();
@@ -131,7 +131,7 @@ final class Parser
         return new Instruction($text->value, $keyword->span);
     }
 
-    /** champ = "champ" NOM [ CHAINE ] ":" type { "requis" } ; */
+    /** field = "field" NOM [ CHAINE ] ":" type { "required" } ; */
     private function field(): Field
     {
         $keyword = $this->advance();
@@ -151,7 +151,7 @@ final class Parser
     /** type = NOM [ "(" [ argument { "," argument } ] ")" ] ; */
     private function type(): TypeRef
     {
-        $name = $this->identifier('le type du champ (par exemple texte ou ligne)');
+        $name = $this->identifier('le type du champ (par exemple text ou line)');
         $arguments = [];
 
         if ($this->check(TokenType::LeftParen)) {
@@ -169,19 +169,30 @@ final class Parser
         return new TypeRef($name, $arguments);
     }
 
-    /** argument = [ NOM ":" ] valeur ; */
+    /** argument = [ NOM ":" ] valeur [ CHAINE ] ; */
     private function argument(): Argument
     {
         $start = $this->peek();
         $name = null;
 
-        // Deux jetons d'avance : « lignes: » est un nom d'argument, « principal » une valeur.
+        // Deux jetons d'avance : « lines: » est un nom d'argument, « main » une valeur.
         if ($this->check(TokenType::Identifier) && $this->peek(1)->type === TokenType::Colon) {
             $name = $this->identifier("le nom de l'argument");
             $this->advance(); // :
         }
 
-        return new Argument($name, $this->value(), $start->span);
+        $value = $this->value();
+
+        // Le libellé d'une option : `main "Principal"`. Le Checker vérifie où il est permis.
+        $label = null;
+        $labelSpan = null;
+        if ($this->check(TokenType::String)) {
+            $token = $this->advance();
+            $label = $token->value;
+            $labelSpan = $token->span;
+        }
+
+        return new Argument($name, $value, $start->span, $label, $labelSpan);
     }
 
     /** valeur = ENTIER [ ".." ENTIER ] | CHAINE | NOM ; */

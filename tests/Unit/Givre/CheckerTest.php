@@ -24,69 +24,72 @@ final class CheckerTest extends TestCase
     {
         return [
             'G001 déclaration en double' => [
-                "fiche Lieu { }\nfiche lieu { }", 'G001', '« lieu » est déjà déclaré ligne 1', 2,
+                "sheet Location { }\nsheet location { }", 'G001', '« location » est déjà déclaré ligne 1', 2,
             ],
             'G002 champ en double' => [
-                "fiche Lieu {\n champ nom : ligne\n champ Nom : texte\n}", 'G002', 'Le champ « Nom » existe déjà', 3,
+                "sheet Location {\n field name : line\n field Name : text\n}", 'G002', 'Le champ « Name » existe déjà', 3,
             ],
             'G003 deux consignes' => [
-                "fiche Lieu {\n consigne \"a\"\n consigne \"b\"\n}", 'G003', 'a déjà une consigne (ligne 2)', 3,
+                "sheet Location {\n instruction \"a\"\n instruction \"b\"\n}", 'G003', 'a déjà une consigne (ligne 2)', 3,
             ],
             'G004 itération vide' => [
-                'iteration Resume { consigne "x" }', 'G004', "n'a aucun champ", 1,
+                'iteration Summary { instruction "x" }', 'G004', "n'a aucun champ", 1,
             ],
             'G005 itération inconnue' => [
-                "iteration Resume { champ a : texte }\niteration S developpe Resum { champ b : texte }",
-                'G005', 'Vouliez-vous dire « Resume » ?', 2,
+                "iteration Summary { field a : text }\niteration S develops Sumary { field b : text }",
+                'G005', 'Vouliez-vous dire « Summary » ?', 2,
             ],
             'G005 développe une fiche' => [
-                "fiche Lieu { }\niteration S developpe Lieu { champ b : texte }", 'G005', '« Lieu » est une fiche', 2,
+                "sheet Location { }\niteration S develops Location { field b : text }", 'G005', '« Location » est une fiche', 2,
             ],
             'G005 se développe elle-même' => [
-                'iteration S developpe S { champ b : texte }', 'G005', 'elle-même', 1,
+                'iteration S develops S { field b : text }', 'G005', 'elle-même', 1,
             ],
             'G006 cycle' => [
-                "iteration A developpe C { champ a : texte }\niteration B developpe A { champ b : texte }\niteration C developpe B { champ c : texte }",
+                "iteration A develops C { field a : text }\niteration B develops A { field b : text }\niteration C develops B { field c : text }",
                 'G006', 'A → C → B → A', 1,
             ],
             'G007 type inconnu' => [
-                'fiche L { champ a : textee }', 'G007', 'Vouliez-vous dire « texte » ?', 1,
+                'sheet L { field a : textt }', 'G007', 'Vouliez-vous dire « text » ?', 1,
             ],
             'G008 argument inconnu' => [
-                'fiche L { champ a : texte(max: 3) }', 'G008', "n'accepte pas l'argument « max »", 1,
+                'sheet L { field a : text(max: 3) }', 'G008', "n'accepte pas l'argument « max »", 1,
             ],
             'G008 argument positionnel' => [
-                'fiche L { champ a : texte(3) }', 'G008', 'attend des arguments nommés', 1,
+                'sheet L { field a : text(3) }', 'G008', 'attend des arguments nommés', 1,
             ],
             'G008 argument en double' => [
-                'fiche L { champ a : texte(lignes: 3, lignes: 4) }', 'G008', 'donné deux fois', 1,
+                'sheet L { field a : text(lines: 3, lines: 4) }', 'G008', 'donné deux fois', 1,
             ],
             'G008 mauvais genre de valeur' => [
-                'fiche L { champ a : texte(lignes: "beaucoup") }', 'G008', 'attend un entier ou un intervalle, pas une chaîne', 1,
+                'sheet L { field a : text(lines: "many") }', 'G008', 'attend un entier ou un intervalle, pas une chaîne', 1,
+            ],
+            'G008 libellé hors choice' => [
+                'sheet L { field a : text(lines: 3 "trois") }', 'G008', 'Seules les options de « choice » ont un libellé', 1,
             ],
             'G008 option de choix nommée' => [
-                'fiche L { champ a : choix(x: a, b) }', 'G008', 'sans nom d\'argument', 1,
+                'sheet L { field a : choice(x: a, b) }', 'G008', 'sans nom d\'argument', 1,
             ],
             'G008 option de choix non nom' => [
-                'fiche L { champ a : choix(1, b) }', 'G008', 'est un nom, pas un entier', 1,
+                'sheet L { field a : choice(1, b) }', 'G008', 'est un nom, pas un entier', 1,
             ],
             'G009 intervalle inversé' => [
-                'fiche L { champ a : texte(lignes: 6..3) }', 'G009', '« 6..3 » invalide', 1,
+                'sheet L { field a : text(lines: 6..3) }', 'G009', '« 6..3 » invalide', 1,
             ],
             'G009 intervalle depuis zéro' => [
-                'fiche L { champ a : texte(lignes: 0..3) }', 'G009', '« 0..3 » invalide', 1,
+                'sheet L { field a : text(lines: 0..3) }', 'G009', '« 0..3 » invalide', 1,
             ],
             'G010 une seule option' => [
-                'fiche L { champ a : choix(seul) }', 'G010', 'au moins deux options', 1,
+                'sheet L { field a : choice(single) }', 'G010', 'au moins deux options', 1,
             ],
             'G010 option en double' => [
-                'fiche L { champ a : choix(un, deux, Un) }', 'G010', '« Un » apparaît deux fois', 1,
+                'sheet L { field a : choice(one, two, One) }', 'G010', '« One » apparaît deux fois', 1,
             ],
             'G011 nom réservé' => [
-                'fiche L { champ created_at : ligne }', 'G011', 'est réservé', 1,
+                'sheet L { field created_at : line }', 'G011', 'est réservé', 1,
             ],
             'G012 requis en double' => [
-                'fiche L { champ a : ligne requis requis }', 'G012', 'plusieurs fois', 1,
+                'sheet L { field a : line required required }', 'G012', 'plusieurs fois', 1,
             ],
         ];
     }
@@ -104,7 +107,7 @@ final class CheckerTest extends TestCase
 
     public function test_all_errors_are_reported_at_once_in_file_order(): void
     {
-        $source = "fiche L { champ id : textee }\niteration I { }";
+        $source = "sheet L { field id : textt }\niteration I { }";
 
         $codes = array_map(fn (Diagnostic $d) => $d->code, (new Analyzer)->analyze($source)->diagnostics);
 
@@ -113,7 +116,7 @@ final class CheckerTest extends TestCase
 
     public function test_a_syntax_error_becomes_a_single_diagnostic(): void
     {
-        $analysis = (new Analyzer)->analyze('fiche { }');
+        $analysis = (new Analyzer)->analyze('sheet { }');
 
         $this->assertNull($analysis->program);
         $this->assertFalse($analysis->isValid());

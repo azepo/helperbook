@@ -14,7 +14,7 @@ enum DeclarationKind
     {
         return match ($this) {
             self::Iteration => 'iteration',
-            self::Sheet => 'fiche',
+            self::Sheet => 'sheet',
         };
     }
 

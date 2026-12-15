@@ -9,7 +9,7 @@ use Givre\Span;
 final readonly class Field
 {
     /**
-     * @param  list<Span>  $required  Position de chaque « requis » écrit (plus d'un est une erreur, G012).
+     * @param  list<Span>  $required  Position de chaque « required » écrit (plus d'un est une erreur, G012).
      */
     public function __construct(
         public Identifier $name,

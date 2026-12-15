@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Givre\Ast;
 
-/** Le type d'un champ tel qu'écrit : `texte(lignes: 3..6)`. Sa validité est vérifiée par le Checker. */
+/** Le type d'un champ tel qu'écrit : `text(lines: 3..6)`. Sa validité est vérifiée par le Checker. */
 final readonly class TypeRef
 {
     /**

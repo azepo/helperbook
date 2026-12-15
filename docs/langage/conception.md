@@ -36,7 +36,8 @@ Choix techniques :
 - **Le compilateur est écrit en PHP**, dans `src/Givre/` (espace de noms `Givre\`). Il ne dépend pas de Laravel : il pourra un jour devenir un paquet séparé.
 - **Seule la commande `php artisan givre:check` dépend de Laravel**. Elle sert de point d'entrée.
 - **Le code généré sera relu et versionné.** On peut le lire, le déboguer, et revenir en arrière.
-- Noms de classes en anglais (convention du dépôt), **mots-clés et messages d'erreur en français** : le langage s'adresse à l'auteur du logiciel, qui pense son domaine en français.
+- ~~Noms de classes en anglais (convention du dépôt), **mots-clés et messages d'erreur en français** : le langage s'adresse à l'auteur du logiciel, qui pense son domaine en français.~~
+- **Tout le langage est en anglais** (mots-clés, types, arguments, noms), comme le code et la base de données. Seuls les **libellés** entre guillemets sont du texte destiné à l'écran, en français, et passent par les traductions. Les messages d'erreur du compilateur restent en français (voir [D-17](../decisions.md)).
 
 ## 3. Ce que le langage doit décrire en v0
 
@@ -46,10 +47,10 @@ Les écrans demandés pour les premières itérations :
 |---|---|---|
 | 1 | Résumé | L'histoire en quelques lignes |
 | 2 | Structure | Trois blocs de quelques lignes : début, milieu, fin. Développe l'itération 1 |
-| — | Fiche personnage | Nom, rôle, objectif, conflit, description |
+| — | Fiche personnage | Nom, importance, objectif, conflit, description |
 | — | Fiche lieu | Nom, description, ambiance |
 
-On va ensuite « de plus en plus dans le détail » : chaque nouvelle itération en **développe** une précédente. Cette relation est donc une construction du langage (`developpe`) dès la v0. Elle servira à la vue en cascade et au signalement « à revoir » du [lot 1.1](../lots/lot-1-1-flocon.md).
+On va ensuite « de plus en plus dans le détail » : chaque nouvelle itération en **développe** une précédente. Cette relation est donc une construction du langage (`develops`) dès la v0. Elle servira à la vue en cascade et au signalement « à revoir » du [lot 1.1](../lots/lot-1-1-flocon.md).
 
 Le découpage en trois blocs remplace, pour l'itération 2, les cinq phrases de la méthode d'origine (voir [D-14](../decisions.md)).
 
@@ -59,31 +60,31 @@ Le fichier [givre/helperbook.givre](../../givre/helperbook.givre) décrit les é
 
 ```givre
 // L'histoire en quelques lignes.
-iteration Resume "Résumé de l'histoire" {
-    consigne "Racontez votre histoire en quelques lignes : qui, que veut-il, qu'est-ce qui l'en empêche."
-    champ resume "Résumé" : texte(lignes: 3..6) requis
+iteration Summary "Résumé de l'histoire" {
+    instruction "Racontez votre histoire en quelques lignes : qui, que veut-il, qu'est-ce qui l'en empêche."
+    field summary "Résumé" : text(lines: 3..6) required
 }
 
 // Le résumé développé en trois blocs.
-iteration Structure "Début, milieu, fin" developpe Resume {
-    consigne "Développez votre résumé en trois blocs de quelques lignes."
-    champ debut  "Début"  : texte(lignes: 3..6)
-    champ milieu "Milieu" : texte(lignes: 3..6)
-    champ fin    "Fin"    : texte(lignes: 3..6)
+iteration Structure "Début, milieu, fin" develops Summary {
+    instruction "Développez votre résumé en trois blocs de quelques lignes."
+    field beginning "Début"  : text(lines: 3..6)
+    field middle    "Milieu" : text(lines: 3..6)
+    field end       "Fin"    : text(lines: 3..6)
 }
 
-fiche Personnage "Personnage" {
-    champ nom         "Nom"         : ligne requis
-    champ role        "Rôle"        : choix(principal, secondaire, figurant)
-    champ objectif    "Objectif"    : texte(lignes: 2..4)
-    champ conflit     "Conflit"     : texte(lignes: 2..4)
-    champ description "Description" : texte
+sheet Character "Personnage" {
+    field name        "Nom"         : line required
+    field importance  "Importance"  : choice(main "Principal", secondary "Secondaire", minor "Figurant")
+    field goal        "Objectif"    : text(lines: 2..4)
+    field conflict    "Conflit"     : text(lines: 2..4)
+    field description "Description" : text
 }
 
-fiche Lieu "Lieu" {
-    champ nom         "Nom"         : ligne requis
-    champ description "Description" : texte
-    champ ambiance    "Ambiance"    : texte(lignes: 2..4)
+sheet Location "Lieu" {
+    field name        "Nom"         : line required
+    field description "Description" : text
+    field atmosphere  "Ambiance"    : text(lines: 2..4)
 }
 ```
 
@@ -94,54 +95,56 @@ fiche Lieu "Lieu" {
 | Élément | Règle | Exemples |
 |---|---|---|
 | Commentaire | `//` jusqu'à la fin de la ligne | `// note` |
-| Nom | lettre ASCII ou `_`, puis lettres, chiffres, `_` | `Resume`, `debut`, `role_2` |
-| Mot-clé | nom réservé (voir ci-dessous) | `iteration`, `champ` |
+| Nom | lettre ASCII ou `_`, puis lettres, chiffres, `_` | `Summary`, `beginning`, `role_2` |
+| Mot-clé | nom réservé (voir ci-dessous) | `iteration`, `field` |
 | Chaîne | entre guillemets droits, sur une ligne ; échappements `\"`, `\\`, `\n` | `"Début"` |
 | Entier | chiffres | `3` |
 | Symboles | `{ } ( ) : , ..` | |
 
-Mots-clés réservés : `iteration`, `fiche`, `champ`, `consigne`, `developpe`, `requis`.
+Mots-clés réservés : `iteration`, `sheet`, `field`, `instruction`, `develops`, `required`.
 
 Les **noms** sont en ASCII parce qu'ils deviennent des noms de colonnes, de propriétés et de clés de traduction. Les accents vont dans les **libellés** (chaînes), qui sont ce que l'auteur voit à l'écran.
 
+Tout s'écrit **en anglais** : mots-clés, types, arguments, noms des déclarations, des champs et des options de `choice`. Seuls les libellés et les consignes, entre guillemets, sont du texte affiché à l'auteur ; ils alimentent les traductions (`lang/fr/`). Voir [D-17](../decisions.md).
+
 Les retours à la ligne ne comptent pas : chaque membre d'un bloc commence par un mot-clé, il n'y a donc pas besoin de point-virgule.
 
-Les types (`texte`, `ligne`…) ne sont **pas** des mots-clés : ce sont des noms ordinaires, reconnus par le vérificateur. Ajouter un type ne touche donc ni à l'analyseur lexical ni à l'analyseur syntaxique.
+Les types (`text`, `line`…) ne sont **pas** des mots-clés : ce sont des noms ordinaires, reconnus par le vérificateur. Ajouter un type ne touche donc ni à l'analyseur lexical ni à l'analyseur syntaxique.
 
 ### 5.2 Grammaire (EBNF)
 
 ```ebnf
 programme    = { declaration } FIN ;
-declaration  = iteration | fiche ;
-iteration    = "iteration" NOM [ CHAINE ] [ "developpe" NOM ] bloc ;
-fiche        = "fiche" NOM [ CHAINE ] bloc ;
+declaration  = iteration | sheet ;
+iteration    = "iteration" NOM [ CHAINE ] [ "develops" NOM ] bloc ;
+sheet        = "sheet" NOM [ CHAINE ] bloc ;
 bloc         = "{" { membre } "}" ;
-membre       = consigne | champ ;
-consigne     = "consigne" CHAINE ;
-champ        = "champ" NOM [ CHAINE ] ":" type { "requis" } ;
+membre       = instruction | field ;
+instruction  = "instruction" CHAINE ;
+field        = "field" NOM [ CHAINE ] ":" type { "required" } ;
 type         = NOM [ "(" [ argument { "," argument } ] ")" ] ;
-argument     = [ NOM ":" ] valeur ;
+argument     = [ NOM ":" ] valeur [ CHAINE ] ;
 valeur       = ENTIER [ ".." ENTIER ] | CHAINE | NOM ;
 ```
 
-C'est une grammaire **LL(1)** : à chaque point, le prochain jeton suffit pour savoir quelle règle appliquer (sauf `argument`, qui regarde deux jetons pour distinguer `lignes: 3` de `principal`). L'analyseur est donc écrit à la main, en **descente récursive** : une méthode par règle.
+C'est une grammaire **LL(1)** : à chaque point, le prochain jeton suffit pour savoir quelle règle appliquer (sauf `argument`, qui regarde deux jetons pour distinguer `lines: 3` de `main`). L'analyseur est donc écrit à la main, en **descente récursive** : une méthode par règle.
 
 ## 6. Types de champs (v0)
 
 | Type | Saisie à l'écran | Arguments | Exemple |
 |---|---|---|---|
-| `ligne` | champ sur une ligne | `max:` entier (caractères) | `ligne(max: 80)` |
-| `texte` | zone de texte | `lignes:` entier ou intervalle (hauteur indicative) | `texte(lignes: 3..6)` |
-| `nombre` | champ numérique | `min:`, `max:` entiers | `nombre(min: 0)` |
-| `choix` | liste déroulante | au moins deux noms, sans nom d'argument | `choix(principal, secondaire)` |
+| `line` | champ sur une ligne | `max:` entier (caractères) | `line(max: 80)` |
+| `text` | zone de texte | `lines:` entier ou intervalle (hauteur indicative) | `text(lines: 3..6)` |
+| `number` | champ numérique | `min:`, `max:` entiers | `number(min: 0)` |
+| `choice` | liste déroulante | au moins deux noms, sans nom d'argument, chacun suivi d'un libellé facultatif | `choice(main "Principal", secondary "Secondaire")` |
 
-`lignes: 3..6` est **indicatif** : la zone fait 3 lignes de haut et grandit jusqu'à 6. On ne bloque jamais la saisie de l'auteur.
+`lines: 3..6` est **indicatif** : la zone fait 3 lignes de haut et grandit jusqu'à 6. On ne bloque jamais la saisie de l'auteur.
 
 ## 7. Règles vérifiées
 
 Le vérificateur produit des **diagnostics** : un message en français, une ligne, une colonne. Il signale toutes les erreurs d'un coup, alors que l'analyseur syntaxique s'arrête à la première (récupération sur erreur : plus tard, si le besoin se fait sentir).
 
-Les noms ne distinguent **pas** majuscules et minuscules : `nom` et `Nom` sont le même champ. Ils deviennent des colonnes SQLite et des noms de fichiers, qui ne font pas la différence sous Windows.
+Les noms ne distinguent **pas** majuscules et minuscules : `name` et `Name` sont le même champ. Ils deviennent des colonnes SQLite et des noms de fichiers, qui ne font pas la différence sous Windows.
 
 | Code | Règle |
 |---|---|
@@ -150,14 +153,14 @@ Les noms ne distinguent **pas** majuscules et minuscules : `nom` et `Nom` sont l
 | `G002` | Dans une déclaration, deux champs ne portent pas le même nom |
 | `G003` | Une déclaration a au plus une consigne |
 | `G004` | Une itération a au moins un champ |
-| `G005` | `developpe X` : `X` est une itération déclarée (pas une fiche, pas elle-même) |
-| `G006` | Les relations `developpe` ne forment pas de cycle |
+| `G005` | `develops X` : `X` est une itération déclarée (pas une fiche, pas elle-même) |
+| `G006` | Les relations `develops` ne forment pas de cycle |
 | `G007` | Le type d'un champ est connu |
-| `G008` | Les arguments d'un type sont ceux qu'il accepte, avec le bon genre de valeur |
+| `G008` | Les arguments d'un type sont ceux qu'il accepte, avec le bon genre de valeur ; seules les options de `choice` ont un libellé |
 | `G009` | Un intervalle `a..b` vérifie `1 ≤ a ≤ b` |
-| `G010` | `choix` a au moins deux options, toutes différentes |
+| `G010` | `choice` a au moins deux options, toutes différentes |
 | `G011` | Les noms `id`, `created_at`, `updated_at` sont réservés pour les champs |
-| `G012` | `requis` n'apparaît qu'une fois par champ |
+| `G012` | `required` n'apparaît qu'une fois par champ |
 
 ## 8. Utilisation
 
@@ -170,9 +173,9 @@ php artisan givre:check --arbre               # affiche aussi l'arbre, réécrit
 Exemple de sortie en cas d'erreur :
 
 ```
-givre/helperbook.givre:13:29 · G007 · Type inconnu « textee ». Types possibles : ligne, texte, nombre, choix. Vouliez-vous dire « texte » ?
- 13 |     champ debut  "Début"  : textee(lignes: 3..6)
-    |                             ^
+givre/helperbook.givre:13:32 · G007 · Type inconnu « textt ». Types possibles : line, text, number, choice. Vouliez-vous dire « text » ?
+ 13 |     field beginning "Début"  : textt(lines: 3..6)
+    |                                ^
 ```
 
 Organisation du code :
@@ -194,18 +197,19 @@ Ajouter un type de champ = ajouter une ligne dans `Checker::TYPES` (et, plus tar
 
 | Déclaration Givre | Code généré |
 |---|---|
-| `iteration` | une ligne de `snowflake_steps` dont `content` (JSON) a une clé par champ ; un écran Livewire ; l'ordre des itérations dans le fichier donne leur numéro |
-| `developpe` | la constante `SnowflakeService::DEPENDS_ON` |
-| `fiche` | une table, un modèle Eloquent, un écran de liste et un écran de fiche |
+| `iteration` | une ligne de `snowflake_steps`, identifiée par le nom de l'itération, dont `content` (JSON) a une clé par champ ; un écran Livewire ; l'ordre des itérations dans le fichier donne l'ordre et le numéro **affichés**, jamais stockés |
+| `develops` | la constante `SnowflakeService::DEPENDS_ON` |
+| `sheet` | une table, un modèle Eloquent, un écran de liste et un écran de fiche |
 | libellés, consignes | `lang/fr/givre.php` |
-| `requis` | règle de validation Laravel, affichée sans bloquer l'autosauvegarde |
+| `required` | règle de validation Laravel, affichée sans bloquer l'autosauvegarde |
 
 Ce découpage respecte [D-02](../decisions.md) : chaque information vit à un seul endroit.
 
-**Questions ouvertes** :
+**Questions** :
 
-1. Les tables générées s'appellent-elles d'après le nom Givre (`personnages`) ou faut-il un nom anglais (`characters`) pour suivre les conventions du dépôt ? Proposition : une option `table "characters"` dans la fiche, ajoutée quand le générateur en aura besoin.
-2. Comment évolue un fichier `.flocon` existant quand on ajoute un champ dans un fichier `.givre` ? Le générateur devra produire des **migrations incrémentales**, jamais modifier une migration livrée.
+1. ~~Les tables générées s'appellent-elles d'après le nom Givre (`personnages`) ou faut-il un nom anglais (`characters`) ?~~ **Tranché, [D-15](../decisions.md) puis [D-17](../decisions.md)** : nom anglais. La fiche porte elle-même un nom anglais (`Character`), la table s'en déduit (`characters`), sans option `table`. Les champs donnent les noms de colonnes (`name`, `goal`…).
+2. ~~Comment évolue un fichier `.flocon` existant quand on ajoute un champ dans un fichier `.givre` ?~~ **Tranché, [D-16](../decisions.md)** : migrations incrémentales, calculées par comparaison avec `givre/helperbook.lock.json` ; en v0, renommage, suppression et changement de type sont refusés.
+3. ~~La clé d'une itération en base : son rang dans le fichier ou son nom ?~~ **Tranché, [D-18](../decisions.md)** : son nom Givre (`snowflake_steps.iteration = "Summary"`). Insérer, supprimer ou réordonner ne touche pas aux données ; renommer une itération est refusé, comme pour un champ.
 
 ## 10. Feuille de route
 

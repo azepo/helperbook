@@ -2,29 +2,29 @@
 // Voir docs/langage/conception.md
 
 // Itération 1 : l'histoire en quelques lignes.
-iteration Resume "Résumé de l'histoire" {
-    consigne "Racontez votre histoire en quelques lignes : qui, que veut-il, qu'est-ce qui l'en empêche."
-    champ resume "Résumé" : texte(lignes: 3..6) requis
+iteration Summary "Résumé de l'histoire" {
+    instruction "Racontez votre histoire en quelques lignes : qui, que veut-il, qu'est-ce qui l'en empêche."
+    field summary "Résumé" : text(lines: 3..6) required
 }
 
 // Itération 2 : le résumé développé en trois blocs.
-iteration Structure "Début, milieu, fin" developpe Resume {
-    consigne "Développez votre résumé en trois blocs de quelques lignes."
-    champ debut  "Début"  : texte(lignes: 3..6)
-    champ milieu "Milieu" : texte(lignes: 3..6)
-    champ fin    "Fin"    : texte(lignes: 3..6)
+iteration Structure "Début, milieu, fin" develops Summary {
+    instruction "Développez votre résumé en trois blocs de quelques lignes."
+    field beginning "Début"  : text(lines: 3..6)
+    field middle    "Milieu" : text(lines: 3..6)
+    field end       "Fin"    : text(lines: 3..6)
 }
 
-fiche Personnage "Personnage" {
-    champ nom         "Nom"         : ligne requis
-    champ role        "Rôle"        : choix(principal, secondaire, figurant)
-    champ objectif    "Objectif"    : texte(lignes: 2..4)
-    champ conflit     "Conflit"     : texte(lignes: 2..4)
-    champ description "Description" : texte
+sheet Character "Personnage" {
+    field name        "Nom"         : line required
+    field importance  "Importance"  : choice(main "Principal", secondary "Secondaire", minor "Figurant")
+    field goal        "Objectif"    : text(lines: 2..4)
+    field conflict    "Conflit"     : text(lines: 2..4)
+    field description "Description" : text
 }
 
-fiche Lieu "Lieu" {
-    champ nom         "Nom"         : ligne requis
-    champ description "Description" : texte
-    champ ambiance    "Ambiance"    : texte(lignes: 2..4)
+sheet Location "Lieu" {
+    field name        "Nom"         : line required
+    field description "Description" : text
+    field atmosphere  "Ambiance"    : text(lines: 2..4)
 }

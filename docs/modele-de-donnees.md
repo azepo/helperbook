@@ -34,8 +34,8 @@ recent_projects     id, path (unique), title, last_opened_at
 project_meta        id (toujours 1), title, genre, target_words, schema_version,
                     created_at, updated_at
 
-snowflake_steps     step (pk, 1-10), content (json, nullable), status (todo|doing|done),
-                    needs_review (bool), reviewed_source_hash, updated_at
+snowflake_steps     iteration (pk, nom Givre : Summary, Structure…), content (json, nullable),
+                    status (todo|doing|done), needs_review (bool), reviewed_source_hash, updated_at
 
 characters          id, name, nickname, age, role, importance (main|secondary|minor),
                     summary_sentence, summary_paragraph, synopsis,
@@ -88,4 +88,5 @@ search_index        table virtuelle FTS5 : entity_type, entity_id, title, body
 - **`character_relations`** : une ligne par relation ; l'affichage montre la relation des deux côtés (A → B s'affiche aussi sur la fiche de B).
 - **`mentions`** : table explicite alimentée à l'enregistrement d'un texte, pour pouvoir afficher « mentionné dans… » sans analyser tous les textes.
 - **`search_index`** : alimenté par des observers Eloquent via `SearchIndexer`. Le texte riche est réduit à du texte brut avant indexation.
+- **`snowflake_steps.iteration`** : une itération est identifiée par son nom Givre, pas par un numéro. Insérer, supprimer ou réordonner des itérations dans le `.givre` ne déplace donc aucune donnée ; l'ordre et le numéro affichés viennent de l'ordre du fichier. Un nom ne se renomme pas (voir [D-18](decisions.md)).
 - **`position`** : entier avec trous (10, 20, 30…) pour réordonner sans réécrire toute la table.

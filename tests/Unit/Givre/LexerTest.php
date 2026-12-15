@@ -15,7 +15,7 @@ final class LexerTest extends TestCase
 {
     public function test_it_recognises_every_kind_of_token(): void
     {
-        $tokens = (new Lexer('iteration fiche champ consigne developpe requis nom "Début" 42 { } ( ) : , ..'))->tokenize();
+        $tokens = (new Lexer('iteration sheet field instruction develops required name "Début" 42 { } ( ) : , ..'))->tokenize();
 
         $this->assertSame([
             TokenType::Iteration, TokenType::Sheet, TokenType::Field, TokenType::Instruction,
@@ -40,7 +40,7 @@ final class LexerTest extends TestCase
 
     public function test_comments_and_whitespace_are_skipped(): void
     {
-        $tokens = (new Lexer("// une note\n\t  champ // une autre\r\n"))->tokenize();
+        $tokens = (new Lexer("// une note\n\t  field // une autre\r\n"))->tokenize();
 
         $this->assertCount(2, $tokens);
         $this->assertSame(TokenType::Field, $tokens[0]->type);
@@ -48,7 +48,7 @@ final class LexerTest extends TestCase
 
     public function test_positions_count_characters_not_bytes(): void
     {
-        $tokens = (new Lexer("champ \"Rôle\" :\n  x"))->tokenize();
+        $tokens = (new Lexer("field \"Rôle\" :\n  x"))->tokenize();
 
         // « Rôle » occupe 6 caractères (guillemets compris) mais 7 octets.
         $this->assertSame([1, 14], [$tokens[2]->span->line, $tokens[2]->span->column]);
@@ -57,7 +57,7 @@ final class LexerTest extends TestCase
 
     public function test_a_byte_order_mark_is_ignored(): void
     {
-        $tokens = (new Lexer("\u{FEFF}fiche"))->tokenize();
+        $tokens = (new Lexer("\u{FEFF}sheet"))->tokenize();
 
         $this->assertSame(TokenType::Sheet, $tokens[0]->type);
         $this->assertSame(1, $tokens[0]->span->column);
@@ -74,12 +74,12 @@ final class LexerTest extends TestCase
     public static function invalidSources(): array
     {
         return [
-            'nom accentué' => ['champ début', 'sans accent : « début »', 1, 7],
-            'chaîne non terminée' => ["champ x \"abc\n", 'Chaîne non terminée', 1, 9],
+            'nom accentué' => ['field début', 'sans accent : « début »', 1, 7],
+            'chaîne non terminée' => ["field x \"abc\n", 'Chaîne non terminée', 1, 9],
             'échappement inconnu' => ['"a\\tb"', 'Échappement inconnu « \\t »', 1, 3],
             'point isolé' => ['3.6', 'Point isolé', 1, 2],
-            'guillemets typographiques' => ['champ x «Nom»', 'guillemets droits', 1, 9],
-            'caractère inattendu' => ['champ ; x', 'Caractère inattendu « ; »', 1, 7],
+            'guillemets typographiques' => ['field x «Nom»', 'guillemets droits', 1, 9],
+            'caractère inattendu' => ['field ; x', 'Caractère inattendu « ; »', 1, 7],
             'nombre trop grand' => ['1234567890', 'Nombre trop grand', 1, 1],
         ];
     }

@@ -26,22 +26,22 @@ final class TreePrinter
             }
 
             if ($declaration->develops !== null) {
-                $head .= ' developpe '.$declaration->develops->name;
+                $head .= ' develops '.$declaration->develops->name;
             }
 
             $lines = [$head.' {'];
 
             foreach ($declaration->instructions as $instruction) {
-                $lines[] = '    consigne '.StringValue::quote($instruction->text);
+                $lines[] = '    instruction '.StringValue::quote($instruction->text);
             }
 
             foreach ($declaration->fields as $field) {
                 $lines[] = sprintf(
-                    '    champ %s%s : %s%s',
+                    '    field %s%s : %s%s',
                     $field->name->name,
                     $field->label === null ? '' : ' '.StringValue::quote($field->label),
                     $field->type->toSource(),
-                    str_repeat(' requis', count($field->required)),
+                    str_repeat(' required', count($field->required)),
                 );
             }
 

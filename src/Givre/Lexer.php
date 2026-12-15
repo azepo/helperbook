@@ -14,11 +14,11 @@ final class Lexer
 {
     private const KEYWORDS = [
         'iteration' => TokenType::Iteration,
-        'fiche' => TokenType::Sheet,
-        'champ' => TokenType::Field,
-        'consigne' => TokenType::Instruction,
-        'developpe' => TokenType::Develops,
-        'requis' => TokenType::Required,
+        'sheet' => TokenType::Sheet,
+        'field' => TokenType::Field,
+        'instruction' => TokenType::Instruction,
+        'develops' => TokenType::Develops,
+        'required' => TokenType::Required,
     ];
 
     private const SYMBOLS = [

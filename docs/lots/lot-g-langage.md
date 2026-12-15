@@ -26,7 +26,7 @@
 
 ### G-04 · Générateur : écrans  `M`
 - [ ] **But** : les écrans « Résumé », « Début, milieu, fin », « Personnage » et « Lieu » sont générés.
-- **Tâches** : composants Livewire et vues Blade ; zones de texte dimensionnées par `lignes:` ; listes déroulantes pour `choix` ; itération 2 affichée à côté de l'itération 1 qu'elle développe.
+- **Tâches** : composants Livewire et vues Blade ; zones de texte dimensionnées par `lines:` ; listes déroulantes pour `choice` ; itération 2 affichée à côté de l'itération 1 qu'elle développe.
 - **Accepté si** : les quatre écrans s'ouvrent dans la fenêtre NativePHP et enregistrent la saisie.
 - **Dépend de** : G-03, L0-08, L0-09
 

@@ -19,16 +19,16 @@ final class Checker
 {
     /**
      * Types de champs connus et, pour chacun, ses arguments nommés et les genres de valeur acceptés.
-     * `choix` est à part : ses arguments sont des options sans nom.
+     * `choice` est à part : ses arguments sont des options sans nom.
      */
     public const TYPES = [
-        'ligne' => ['max' => [IntegerValue::class]],
-        'texte' => ['lignes' => [IntegerValue::class, RangeValue::class]],
-        'nombre' => ['min' => [IntegerValue::class], 'max' => [IntegerValue::class]],
-        'choix' => [],
+        'line' => ['max' => [IntegerValue::class]],
+        'text' => ['lines' => [IntegerValue::class, RangeValue::class]],
+        'number' => ['min' => [IntegerValue::class], 'max' => [IntegerValue::class]],
+        'choice' => [],
     ];
 
-    private const CHOICE = 'choix';
+    private const CHOICE = 'choice';
 
     private const RESERVED_FIELD_NAMES = ['id', 'created_at', 'updated_at'];
 
@@ -128,7 +128,7 @@ final class Checker
 
             foreach (array_slice($field->required, 1) as $span) {
                 $this->report('G012', sprintf(
-                    '« requis » est écrit plusieurs fois pour le champ « %s ».',
+                    '« required » est écrit plusieurs fois pour le champ « %s ».',
                     $field->name->name,
                 ), $span);
             }
@@ -137,7 +137,7 @@ final class Checker
         }
     }
 
-    /** G007, G008, G009, puis G010 pour `choix`. */
+    /** G007, G008, G009, puis G010 pour `choice`. */
     private function checkType(TypeRef $type): void
     {
         $typeName = $type->name->name;
@@ -163,6 +163,15 @@ final class Checker
         $seen = [];
 
         foreach ($type->arguments as $argument) {
+            if ($argument->labelSpan !== null) {
+                $this->report('G008', sprintf(
+                    'Seules les options de « choice » ont un libellé : « %s » n\'en accepte pas ici.',
+                    $typeName,
+                ), $argument->labelSpan);
+
+                continue;
+            }
+
             if ($argument->name === null) {
                 $this->report('G008', sprintf(
                     'Le type « %s » attend des arguments nommés, par exemple « %s: … ».',
@@ -222,14 +231,14 @@ final class Checker
 
         foreach ($type->arguments as $argument) {
             if ($argument->name !== null) {
-                $this->report('G008', "Les options de « choix » s'écrivent sans nom d'argument, par exemple « choix(principal, secondaire) ».", $argument->span);
+                $this->report('G008', "Les options de « choice » s'écrivent sans nom d'argument, par exemple « choice(main \"Principal\", secondary \"Secondaire\") ».", $argument->span);
 
                 continue;
             }
 
             if (! $argument->value instanceof IdentifierValue) {
                 $this->report('G008', sprintf(
-                    'Une option de « choix » est un nom, pas %s.',
+                    'Une option de « choice » est un nom, pas %s.',
                     $argument->value->describe(),
                 ), $argument->span);
 
@@ -248,7 +257,7 @@ final class Checker
         }
 
         if (count($type->arguments) < 2) {
-            $this->report('G010', 'Le type « choix » demande au moins deux options, par exemple « choix(principal, secondaire) ».', $type->name->span);
+            $this->report('G010', 'Le type « choice » demande au moins deux options, par exemple « choice(main "Principal", secondary "Secondaire") ».', $type->name->span);
         }
     }
 

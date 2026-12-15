@@ -18,11 +18,11 @@ final class GivreCheckCommandTest extends TestCase
     public function test_errors_are_listed_and_the_command_fails(): void
     {
         $path = tempnam(sys_get_temp_dir(), 'givre');
-        file_put_contents($path, 'fiche L { champ a : textee }');
+        file_put_contents($path, 'sheet L { field a : textt }');
 
         try {
             $this->artisan('givre:check', ['fichier' => $path])
-                ->expectsOutputToContain('G007 · Type inconnu « textee »')
+                ->expectsOutputToContain('G007 · Type inconnu « textt »')
                 ->expectsOutputToContain('1 erreur.')
                 ->assertFailed();
         } finally {

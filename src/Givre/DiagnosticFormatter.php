@@ -7,9 +7,9 @@ namespace Givre;
 /**
  * Met en forme un diagnostic avec la ligne fautive et un repère sous la colonne :
  *
- *     givre/helperbook.givre:13:29 · G007 · Type inconnu « textee ». …
- *      13 |     champ debut  "Début"  : textee(lignes: 3..6)
- *         |                             ^
+ *     givre/helperbook.givre:13:32 · G007 · Type inconnu « textt ». …
+ *      13 |     field beginning "Début"  : textt(lines: 3..6)
+ *         |                                ^
  */
 final class DiagnosticFormatter
 {

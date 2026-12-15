@@ -39,6 +39,32 @@ Format court inspiré des ADR (*Architecture Decision Records*) : on note **ce q
 - **Remplace** : pour l'étape 2, les cinq phrases (situation, trois désastres, fin) du [lot 1.1](lots/lot-1-1-flocon.md). Les tickets L1.1-05 à L1.1-08 sont à revoir en conséquence (le synopsis d'une page développerait 3 blocs et non 5).
 - Fiches personnage et lieu décrites dès la v0 de Givre.
 
+### D-15 · Givre : tables générées en anglais (15/12/2026) — *option `table` remplacée par D-17*
+- **Décidé** : les tables générées depuis une `fiche` portent un nom anglais, conforme aux conventions du dépôt et au [modèle de données](modele-de-donnees.md). Le nom ne se déduit pas du nom Givre (`Personnage`) : il est donné par une option `table "characters"` dans la fiche, ajoutée au langage en G-03.
+- **Écarté** : tables nommées d'après le nom Givre (`personnages`).
+- **Colonnes** : les champs des fiches sont nommés directement en anglais (`champ name "Nom" : ligne`), le libellé restant en français. Écarté : une option de nom par champ.
+
+### D-16 · Givre : migrations incrémentales (15/12/2026)
+- **Décidé** : `givre:build` ne modifie jamais une migration déjà générée. Il compare le `.givre` à l'état du dernier build, enregistré dans un fichier de verrou versionné (`givre/helperbook.lock.json`), et produit une nouvelle migration pour chaque **ajout** (fiche, champ).
+- **Pourquoi** : les fichiers `.flocon` déjà créés ont exécuté les anciennes migrations ; seule une nouvelle migration les fait évoluer.
+- **En v0, refusé avec une erreur claire** : renommer un champ, en supprimer un, changer son type. Une comparaison naïve verrait un renommage comme « suppression + ajout » et perdrait les données. Une syntaxe dédiée viendra quand un besoin réel l'exigera.
+- **Itérations** : leurs champs vivent dans le JSON `snowflake_steps.content` ; un ajout ne demande pas de migration. Les mêmes refus s'appliquent.
+- **Écarté** : relire les migrations existantes pour reconstituer l'état (fragile).
+
+### D-17 · Givre : langage en anglais, seuls les libellés sont traduits (15/12/2026)
+- **Décidé** : tout Givre s'écrit en anglais, comme le code et la base de données : mots-clés (`iteration`, `sheet`, `field`, `instruction`, `develops`, `required`), types (`line`, `text`, `number`, `choice`), arguments (`lines:`), noms des déclarations (`Character`), des champs (`goal`) et des options (`main`). Seuls les **libellés et consignes** entre guillemets sont du texte affiché ; ils passent par un système de traduction (`lang/fr/`).
+- **Remplace** : « mots-clés en français » de la [conception](langage/conception.md) (§ 2).
+- **Conséquence** : le nom de table se déduit de la fiche (`Character` → `characters`) ; l'option `table "…"` prévue par D-15 n'est plus nécessaire.
+- **Inchangé** : les messages d'erreur du compilateur restent en français.
+- **Libellés des options** : comme les champs, une option de `choice` porte son libellé après son nom : `choice(main "Principal", secondary "Secondaire")`. Facultatif, comme les autres libellés. Écarté : des traductions écrites à la main hors du fichier `.givre`.
+
+### D-18 · Une itération est identifiée par son nom Givre (15/12/2026)
+- **Décidé** : la clé de `snowflake_steps` est le nom de l'itération (`iteration = "Summary"`), et non plus le numéro d'étape `step (1-10)`. L'ordre et le numéro affichés (« itération 2 ») se déduisent de l'ordre du fichier `.givre`, sans être stockés.
+- **Pourquoi** : on ajoutera des itérations au fil du projet, parfois au milieu. Avec un numéro, insérer, supprimer ou réordonner décalerait les données des romans existants ; avec le nom, rien ne bouge.
+- **Contrepartie** : renommer une itération casserait le lien. Comme pour les champs (D-16), le renommage est refusé en v0 : un nom est définitif.
+- **Écarté** : le rang dans le fichier.
+- **Conséquences** : schéma mis à jour dans le [modèle de données](modele-de-donnees.md) ; `DEPENDS_ON` est indexé par nom ; les tickets du [lot 1.1](lots/lot-1-1-flocon.md) qui supposent 10 étapes numérotées (création des 10 lignes, route `/flocon/{step}`) sont à revoir, en plus de ce que demande déjà D-14.
+
 ### D-07 · Recherche globale déplacée en fin de lot 1
 - **Pourquoi** : le plan d'origine la plaçait au lot 0 alors qu'il n'y a encore rien à chercher, et la répétait au sprint 8. Elle est faite une fois en L1.7, quand toutes les entités existent. Les observers d'indexation sont posés dès chaque module.
 

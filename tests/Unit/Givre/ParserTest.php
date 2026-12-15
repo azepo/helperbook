@@ -21,27 +21,27 @@ final class ParserTest extends TestCase
     {
         $program = Parser::parseSource((string) file_get_contents(self::HELPERBOOK));
 
-        $this->assertSame(['Resume', 'Structure'], array_map(fn ($d) => $d->name->name, $program->iterations()));
-        $this->assertSame(['Personnage', 'Lieu'], array_map(fn ($d) => $d->name->name, $program->sheets()));
+        $this->assertSame(['Summary', 'Structure'], array_map(fn ($d) => $d->name->name, $program->iterations()));
+        $this->assertSame(['Character', 'Location'], array_map(fn ($d) => $d->name->name, $program->sheets()));
 
-        [$resume, $structure] = $program->iterations();
+        [$summary, $structure] = $program->iterations();
 
-        $this->assertSame("Résumé de l'histoire", $resume->label);
-        $this->assertNull($resume->develops);
-        $this->assertTrue($resume->fields[0]->isRequired());
+        $this->assertSame("Résumé de l'histoire", $summary->label);
+        $this->assertNull($summary->develops);
+        $this->assertTrue($summary->fields[0]->isRequired());
 
-        $this->assertSame('Resume', $structure->develops?->name);
-        $this->assertSame(['debut', 'milieu', 'fin'], array_map(fn ($f) => $f->name->name, $structure->fields));
+        $this->assertSame('Summary', $structure->develops?->name);
+        $this->assertSame(['beginning', 'middle', 'end'], array_map(fn ($f) => $f->name->name, $structure->fields));
         $this->assertSame('Début', $structure->fields[0]->label);
 
         $lines = $structure->fields[0]->type->arguments[0];
-        $this->assertSame('lignes', $lines->name?->name);
+        $this->assertSame('lines', $lines->name?->name);
         $this->assertEquals(new RangeValue(3, 6), $lines->value);
     }
 
     public function test_labels_instructions_and_arguments_are_optional(): void
     {
-        $program = Parser::parseSource('fiche Lieu { champ nom : ligne }');
+        $program = Parser::parseSource('sheet Location { field name : line }');
         $sheet = $program->declarations[0];
 
         $this->assertSame(DeclarationKind::Sheet, $sheet->kind);
@@ -54,11 +54,24 @@ final class ParserTest extends TestCase
 
     public function test_positional_arguments(): void
     {
-        $type = Parser::parseSource('fiche P { champ role : choix(principal, secondaire) }')
+        $type = Parser::parseSource('sheet P { field role : choice(main, secondary) }')
             ->declarations[0]->fields[0]->type;
 
         $this->assertNull($type->arguments[0]->name);
-        $this->assertEquals(new IdentifierValue('secondaire'), $type->arguments[1]->value);
+        $this->assertEquals(new IdentifierValue('secondary'), $type->arguments[1]->value);
+    }
+
+    public function test_choice_options_may_have_a_label(): void
+    {
+        $type = Parser::parseSource('sheet P { field importance : choice(main "Principal", minor) }')
+            ->declarations[0]->fields[0]->type;
+        [$main, $minor] = $type->arguments;
+
+        $this->assertEquals(new IdentifierValue('main'), $main->value);
+        $this->assertSame('Principal', $main->label);
+        $this->assertSame([1, 42], [$main->labelSpan?->line, $main->labelSpan?->column]);
+        $this->assertNull($minor->label);
+        $this->assertSame('choice(main "Principal", minor)', $type->toSource());
     }
 
     public function test_an_empty_file_is_an_empty_program(): void
@@ -78,18 +91,18 @@ final class ParserTest extends TestCase
     public static function invalidSources(): array
     {
         return [
-            'déclaration inconnue' => ['champ x : texte', 'commence par « iteration » ou « fiche »', 1, 1],
-            'mot réservé comme nom' => ['fiche champ { }', '« champ » est un mot réservé', 1, 7],
-            'accolade manquante' => ['fiche Lieu champ', '« { » pour ouvrir le bloc de « Lieu »', 1, 12],
-            'bloc non fermé' => ["fiche Lieu {\n  champ nom : ligne\n", 'ouvert ligne 1, n\'est pas fermé', 3, 1],
-            'membre inconnu' => ['fiche Lieu { nom : ligne }', 'on attend « champ » ou « consigne »', 1, 14],
-            'deux-points manquant' => ['fiche Lieu { champ nom ligne }', '« : » puis le type du champ « nom »', 1, 24],
-            'type manquant' => ['fiche Lieu { champ nom : }', 'le type du champ', 1, 26],
-            'consigne sans texte' => ['fiche Lieu { consigne Lieu }', 'le texte de la consigne', 1, 23],
-            'developpe sur une fiche' => ['fiche Lieu developpe Resume { }', 'Une fiche ne peut pas utiliser « developpe »', 1, 12],
-            'parenthèse non fermée' => ['fiche L { champ a : texte(lignes: 3 }', '« , » ou « ) »', 1, 37],
-            'intervalle incomplet' => ['fiche L { champ a : texte(lignes: 3..) }', 'un entier après « .. »', 1, 38],
-            'valeur manquante' => ['fiche L { champ a : texte(lignes: ) }', 'On attend une valeur', 1, 35],
+            'déclaration inconnue' => ['field x : text', 'commence par « iteration » ou « sheet »', 1, 1],
+            'mot réservé comme nom' => ['sheet field { }', '« field » est un mot réservé', 1, 7],
+            'accolade manquante' => ['sheet Location field', '« { » pour ouvrir le bloc de « Location »', 1, 16],
+            'bloc non fermé' => ["sheet Location {\n  field name : line\n", 'ouvert ligne 1, n\'est pas fermé', 3, 1],
+            'membre inconnu' => ['sheet Location { name : line }', 'on attend « field » ou « instruction »', 1, 18],
+            'deux-points manquant' => ['sheet Location { field name line }', '« : » puis le type du champ « name »', 1, 29],
+            'type manquant' => ['sheet Location { field name : }', 'le type du champ', 1, 31],
+            'consigne sans texte' => ['sheet Location { instruction Location }', 'le texte de la consigne', 1, 30],
+            'develops sur une fiche' => ['sheet Location develops Summary { }', 'Une fiche ne peut pas utiliser « develops »', 1, 16],
+            'parenthèse non fermée' => ['sheet L { field a : text(lines: 3 }', '« , » ou « ) »', 1, 35],
+            'intervalle incomplet' => ['sheet L { field a : text(lines: 3..) }', 'un entier après « .. »', 1, 36],
+            'valeur manquante' => ['sheet L { field a : text(lines: ) }', 'On attend une valeur', 1, 33],
         ];
     }
 
