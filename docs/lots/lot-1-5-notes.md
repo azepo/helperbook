@@ -15,7 +15,7 @@
 - [ ] **But** : un éditeur riche unique, réutilisé partout (notes, puis scènes au lot 2).
 - **Tâches** : TipTap embarqué via Vite ; composant Alpine `x-rich-text` lié à `wire:model` avec debounce ; barre minimale (gras, italique, listes, titre) ; stockage selon D-06 ; extraction du texte brut (recherche, compteur).
 - **Accepté si** : coller du texte depuis Word ne casse pas la mise en page ; annuler/rétablir fonctionne.
-- **Dépend de** : D-06
+- **Dépend de** : lot 0 · **Décision** : [D-06](../decisions.md)
 
 ### L1.5-03 · Modèle `Note` et liens polymorphes  `S`
 - [ ] **But** : une note peut être rattachée à n'importe quelle entité.

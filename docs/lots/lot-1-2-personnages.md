@@ -3,6 +3,8 @@
 **Objectif** : fiches personnages complètes, reliées entre elles, et branchées sur le Flocon sans ressaisie.
 **Jalon** : M1 — squelette d'histoire (pitch, 3 actes, personnages principaux).
 **Estimation** : 9 tickets, environ 1,5 semaine.
+**Dépend de** : lot 0, G-05 (jalon MG : modèle et fiche `Character` générés par Givre).
+**Statut** : à revoir avant de commencer, écrit avant Givre (voir [plan.md § 4](../../plan.md#4-lots), D-19).
 
 ---
 

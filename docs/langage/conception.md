@@ -198,8 +198,8 @@ Ajouter un type de champ = ajouter une ligne dans `Checker::TYPES` (et, plus tar
 | Déclaration Givre | Code généré |
 |---|---|
 | `iteration` | une ligne de `snowflake_steps`, identifiée par le nom de l'itération, dont `content` (JSON) a une clé par champ ; un écran Livewire ; l'ordre des itérations dans le fichier donne l'ordre et le numéro **affichés**, jamais stockés |
-| `develops` | la constante `SnowflakeService::DEPENDS_ON` |
-| `sheet` | une table, un modèle Eloquent, un écran de liste et un écran de fiche |
+| `develops` | ~~la constante `SnowflakeService::DEPENDS_ON`~~ les liens du registre généré `App\Generated\Iterations`, lu par `SnowflakeService` ([D-19](../decisions.md)) |
+| `sheet` | une table, une classe de base `Generated\Models\<Nom>Base` dont hérite le modèle écrit à la main ([D-19](../decisions.md)), un écran de liste et un écran de fiche |
 | libellés, consignes | `lang/fr/givre.php` |
 | `required` | règle de validation Laravel, affichée sans bloquer l'autosauvegarde |
 

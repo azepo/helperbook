@@ -65,6 +65,23 @@ Format court inspiré des ADR (*Architecture Decision Records*) : on note **ce q
 - **Écarté** : le rang dans le fichier.
 - **Conséquences** : schéma mis à jour dans le [modèle de données](modele-de-donnees.md) ; `DEPENDS_ON` est indexé par nom ; les tickets du [lot 1.1](lots/lot-1-1-flocon.md) qui supposent 10 étapes numérotées (création des 10 lignes, route `/flocon/{step}`) sont à revoir, en plus de ce que demande déjà D-14.
 
+### D-19 · Givre : le code généré et le code écrit à la main ne partagent aucun fichier (16/12/2026)
+- **Décidé** : un fichier généré n'est jamais modifié à la main ; un fichier écrit à la main n'est jamais réécrit par le générateur.
+  - Le code généré vit dans des dossiers à part : `app/Generated/` (classes de base des modèles, registre des itérations, composants Livewire), `resources/views/generated/`, et dans `lang/fr/givre.php`. Il porte un en-tête « ne pas modifier ».
+  - **Modèles** : `givre:build` génère `Generated\Models\CharacterBase` ; le modèle `App\Models\Project\Character extends CharacterBase` est écrit à la main. Le générateur le crée vide au premier build s'il n'existe pas, puis n'y touche plus. Relations, observers et accesseurs vont dans la classe écrite à la main.
+  - **Itérations** : le générateur produit un registre `App\Generated\Iterations` (ordre, libellés, champs, liens `develops`). `SnowflakeService`, l'assistant et la frise le **lisent**. Cela remplace la « constante `SnowflakeService::DEPENDS_ON` générée » prévue au § 9 de la [conception](langage/conception.md).
+  - **Écrans** : un formulaire généré s'utilise tel quel ou s'inclut dans un écran écrit à la main (fiche personnage avec ses onglets).
+  - **Migrations** : déjà couvertes par D-16 (créées une fois, jamais réécrites).
+- **Pourquoi** : les lots 1.2 et 1.4 ajoutent du comportement aux fiches (relations, portrait, indexation de recherche). Si le générateur réécrivait `Character.php`, chaque `givre:build` effacerait ce travail. Écrire dans un fichier écrit à la main (la constante `DEPENDS_ON`) pose le même problème.
+- **Écarté** : des zones protégées par des commentaires dans un même fichier (fragile, illisible) ; des traits générés (moins lisibles que l'héritage pour `$fillable` et les casts).
+- Détails : [architecture § 2.1](architecture.md).
+
+### D-20 · Version d'un fichier `.flocon` : la table `migrations` (16/12/2026)
+- **Décidé** : on ne stocke pas de `schema_version` dans `project_meta`. À l'ouverture, `ProjectManager` compare la table `migrations` du fichier aux migrations que connaît l'application : une migration inconnue signifie que le fichier vient d'une version plus récente, et l'ouverture est refusée avec un message clair. Sinon, les migrations manquantes sont appliquées.
+- **Pourquoi** : avec Givre, des migrations sont générées au fil des builds ; un numéro de version tenu à la main serait oublié. La table `migrations` est déjà exacte.
+- **Conséquence** : le ticket [L0-04](lots/lot-0-socle.md) (table `project_meta` avec `schema_version`) est à ajuster ; son critère d'acceptation reste le même.
+- **Écarté** : `schema_version` incrémentée à la main ou par `givre:build`.
+
 ### D-07 · Recherche globale déplacée en fin de lot 1
 - **Pourquoi** : le plan d'origine la plaçait au lot 0 alors qu'il n'y a encore rien à chercher, et la répétait au sprint 8. Elle est faite une fois en L1.7, quand toutes les entités existent. Les observers d'indexation sont posés dès chaque module.
 
@@ -82,6 +99,12 @@ Chaque décision a une **proposition par défaut** : sans réponse, on applique 
 - **Pour** : structure exploitable pour les exports DOCX/EPUB du lot 3 et le comptage de mots.
 - **Contre** : moins lisible que du HTML si on ouvre la base à la main.
 - **À trancher avant** : L1.5-02 (premier usage du texte riche).
+
+### D-21 · Givre : le type `text` est du texte brut — *proposé : oui en v0, un type `richtext` plus tard si besoin*
+- **Pour** : les zones générées restent de simples `<textarea>` ; le JSON de `snowflake_steps.content` reste lisible ; le compteur de mots est trivial.
+- **Contre** : si l'auteur veut de l'italique dans un synopsis, il faudra un type `richtext` et convertir les champs concernés (texte brut → JSON TipTap, conversion sans perte).
+- **Lien** : [D-06](#d-06--format-du-texte-riche--proposé--json-prosemirror-tiptap-avec-copie-texte-brut) fixe le format du texte riche ; `richtext` le reprendra.
+- **À trancher avant** : G-04 (génération des écrans).
 
 ### D-08 · Éditeur minimal par scène dès le lot 1 ? — *proposé : non*
 - Le lot 1 vise la conception. Un éditeur minimal ajoute environ une semaine. À réévaluer au jalon M2.

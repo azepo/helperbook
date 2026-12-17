@@ -2,6 +2,8 @@
 
 **Objectif** : l'assistant en 10 étapes, avec les étapes qui ne portent que du texte (1, 2, 4, 6). Les étapes 3, 5, 7 arrivent avec le lot 1.2 et les étapes 8, 9 avec le lot 1.6 : elles s'appuient sur le même moteur.
 **Estimation** : 10 tickets, environ 1,5 semaine.
+**Dépend de** : lot 0, G-05 (jalon MG : les écrans des itérations sont générés par Givre).
+**Statut** : à revoir avant de commencer, écrit avant Givre (voir [plan.md § 4](../../plan.md#4-lots), D-14, D-18, D-19).
 
 ## Rappel de la méthode
 

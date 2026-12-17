@@ -28,6 +28,8 @@ Un ticket qui dépasse une journée est trop gros : il faut le redécouper.
 - **Dépend de** : identifiants des tickets requis.
 ```
 
+Ce format est lu par `php artisan plan:status` : garder le titre `### ID · Titre  `S``, la case à cocher et la ligne « Dépend de » (identifiants de tickets, `lot X`, décisions `D-xx` ; ce qui suit le premier « · » ou la première fin de phrase est un commentaire). L'en-tête d'un lot peut porter `**Dépend de** :` (vaut pour tous ses tickets), `**Jalon** :` et `**Statut** :` (lot à revoir).
+
 Tailles : `S` ≈ ½ journée, `M` ≈ 1 journée. Il n'y a pas de `L` : un ticket `L` se redécoupe.
 
 Les **critères d'acceptation** sont la partie la plus importante. Ils permettent à l'assistant de savoir quand il a fini, et à l'humain de vérifier sans relire tout le code.

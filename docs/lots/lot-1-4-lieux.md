@@ -2,6 +2,8 @@
 
 **Objectif** : des lieux hiérarchisés, décrits par les sens, reliés aux personnages et aux scènes.
 **Estimation** : 7 tickets, environ 1 semaine.
+**Dépend de** : lot 0, G-05 (jalon MG : modèle et fiche `Location` générés par Givre).
+**Statut** : à revoir avant de commencer, écrit avant Givre (voir [plan.md § 4](../../plan.md#4-lots), D-19).
 
 ---
 

@@ -1,7 +1,7 @@
 # Lot 1.7 — Recherche globale, stabilisation, installateur
 
 **Objectif** : rendre le lot 1 utilisable au quotidien et l'installer sur une machine qui n'a jamais vu PHP.
-**Jalon** : M2 — Concevoir le roman (voir [plan.md](../../plan.md#4-jalons)).
+**Jalon** : M2 — Concevoir le roman (voir [plan.md](../../plan.md#5-jalons)).
 **Estimation** : 7 tickets, environ 1 semaine.
 
 ---

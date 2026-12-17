@@ -2,6 +2,8 @@
 
 **Objectif** : décrire HelperBook en Givre et générer le code Laravel correspondant. Voir [conception](../langage/conception.md) et [D-13](../decisions.md).
 **Principe** : le langage ne grandit que quand un écran de HelperBook en a besoin.
+**Jalon** : MG — HelperBook décrit en Givre (voir [plan.md](../../plan.md#5-jalons)).
+**Place dans le plan** : voir [plan.md § 3](../../plan.md#3-deux-chantiers-qui-convergent--le-socle-et-le-langage). G-03 suit L0-04 ; G-04 suit L0-08 et L0-09. Jalon **MG** à la fin de G-05. Les tickets suivants (G-06…) sont ouverts à la demande des lots 1.
 
 ---
 
@@ -21,7 +23,7 @@
 
 ### G-03 · Générateur : données des itérations et des fiches  `M`
 - [ ] **But** : la structure des données découle du fichier Givre.
-- **Tâches** : trancher les questions ouvertes de la conception (§ 9) ; générer migrations et modèles des fiches ; générer la description des itérations (champs, ordre, `DEPENDS_ON`) ; commande `givre:build` ; en-tête « fichier généré, ne pas modifier » ; migrations incrémentales.
+- **Tâches** : trancher les questions ouvertes de la conception (§ 9) ; générer migrations et classes de base des modèles de fiches (`app/Generated/Models/`, [D-19](../decisions.md)) ; générer le registre des itérations `App\Generated\Iterations` (champs, ordre, liens `develops`) ; commande `givre:build` ; en-tête « fichier généré, ne pas modifier » ; migrations incrémentales.
 - **Accepté si** : ajouter un champ dans une fiche produit une nouvelle migration, sans toucher aux précédentes.
 - **Dépend de** : G-01, L0-04 (connexion `project`)
 
@@ -29,7 +31,7 @@
 - [ ] **But** : les écrans « Résumé », « Début, milieu, fin », « Personnage » et « Lieu » sont générés.
 - **Tâches** : composants Livewire et vues Blade ; zones de texte dimensionnées par `lines:` ; listes déroulantes pour `choice` ; itération 2 affichée à côté de l'itération 1 qu'elle développe.
 - **Accepté si** : les quatre écrans s'ouvrent dans la fenêtre NativePHP et enregistrent la saisie.
-- **Dépend de** : G-03, L0-08, L0-09
+- **Dépend de** : G-03, L0-08, L0-09 · **Décision** : [D-21](../decisions.md)
 
 ### G-05 · Générateur : textes d'interface  `S`
 - [ ] **But** : libellés et consignes dans `lang/fr/`, comme le reste de l'application.

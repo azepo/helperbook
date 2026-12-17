@@ -37,10 +37,11 @@
   - Connexion `project` dans `config/database.php`.
   - `ProjectManager::create(path, title)`, `open(path)`, `close()`, `current()`.
   - Bascule : modifier la config, `DB::purge('project')`, reconnecter.
-  - Migrations du dossier `database/migrations/project/` lancées à l'ouverture (`migrate --database=project --path=...`).
-  - Table `project_meta` avec `schema_version`.
+  - Migrations du dossier `database/migrations/project/` (écrites à la main et générées par Givre) lancées à l'ouverture (`migrate --database=project --path=...`).
+  - Version du fichier ([D-20](../decisions.md)) : avant de migrer, comparer la table `migrations` du fichier aux migrations connues de l'app ; une migration inconnue = fichier plus récent que l'app.
+  - Table `project_meta` (sans `schema_version`).
   - Classe de base `ProjectModel` (`$connection = 'project'`).
-- **Accepté si** : créer deux romans, basculer de l'un à l'autre, les données ne se mélangent pas ; ouvrir un fichier dont la `schema_version` est plus récente que l'app est refusé avec un message clair.
+- **Accepté si** : créer deux romans, basculer de l'un à l'autre, les données ne se mélangent pas ; ouvrir un fichier qui contient une migration inconnue de l'app est refusé avec un message clair, sans modifier le fichier.
 - **Tests** : Feature sur `ProjectManager` avec fichiers temporaires.
 - **Dépend de** : L0-02 · **Décision** : [D-03](../decisions.md)
 
