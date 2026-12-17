@@ -205,3 +205,7 @@ php artisan givre:check                # vérifie le fichier Givre
 - Un ticket = une branche (`feat/L0-03-autosave`), commits préfixés par l'identifiant (`L0-03 autosave avec debounce`).
 - Code en anglais, textes d'interface en français dans `lang/fr/`.
 - Formatage : `vendor/bin/pint`.
+
+## Licence
+
+[MIT](LICENSE).
